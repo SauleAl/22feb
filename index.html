@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нужна</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Playfair Display', serif;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* 🌅 стартовый градиент */
+.background{
+    position:fixed;
+    width:120%;
+    height:120%;
+    top:-10%;
+    left:-10%;
+    background:linear-gradient(135deg,#fbc2eb,#f6d365,#a6c1ee);
+    transition:3s ease;
+    z-index:-5;
+}
+
+/* 🌙 ночь */
+.background.night{
+    background:radial-gradient(circle at center,#1a1a2e,#0f0f1a 70%);
+    animation:breathe 8s ease-in-out infinite;
+}
+
+.background.dawn{
+    background:linear-gradient(135deg,#ffecd2,#fcb69f,#a1c4fd);
+}
+
+@keyframes breathe{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.03);}
+}
+
+/* затемнение финала */
+.fade-out{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    opacity:0;
+    pointer-events:none;
+    transition:4s ease;
+    z-index:10;
+}
+
+/* кометы */
+.meteor{
+    position:fixed;
+    width:2px;
+    height:100px;
+    background:linear-gradient(white,transparent);
+    transform:rotate(45deg);
+    animation:meteor 3s linear forwards;
+    pointer-events:none;
+}
+@keyframes meteor{
+    0%{opacity:1;}
+    100%{opacity:0;transform:translate(-600px,600px) rotate(45deg);}
+}
+
+/* подпись */
+.signature{
+    position:fixed;
+    top:25px;
+    right:35px;
+    font-size:14px;
+    letter-spacing:3px;
+}
+
+h1{
+    margin-top:90px;
+    font-size:42px;
+    letter-spacing:3px;
+    transition:2s;
+}
+
+.control-btn{
+    margin:30px 0;
+    padding:10px 30px;
+    font-size:17px;
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:40px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    color:white;
+    cursor:pointer;
+}
+
+.lyrics{
+    max-width:700px;
+    margin:auto;
+    padding:0 20px 120px;
+}
+
+.line{
+    opacity:0;
+    transform:translateY(15px);
+    transition:0.6s ease;
+    font-size:22px;
+    margin:14px 0;
+}
+
+.active{
+    opacity:1;
+    transform:translateY(0) scale(1.08);
+    text-shadow:0 0 25px #ffd6e7;
+}
+
+/* 💗 сердца */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:#f7c8d8;
+    text-shadow:0 0 10px #f5a9c0;
+    animation:floatUp 8s linear forwards;
+}
+@keyframes floatUp{
+    0%{opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* финальная надпись */
+.final-text{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:40px;
+    opacity:0;
+    letter-spacing:4px;
+    z-index:20;
+}
+
+.footer{
+    position:fixed;
+    bottom:25px;
+    width:100%;
+    font-size:18px;
+    font-style:italic;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.08);
+    padding:10px 20px;
+    opacity:0;
+    transition:2s;
+}
+
+@media(max-width:768px){
+    h1{font-size:28px;}
+    .line{font-size:17px;}
+    .final-text{font-size:24px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" id="bg"></div>
+<div class="fade-out" id="fade"></div>
+
+<div class="signature">От С для С</div>
+
+<h1 id="title">Нужна</h1>
+
+<button class="control-btn" id="btn">▶ Play</button>
+
+<audio id="audio">
+<source src="M'Dee - Нужна.mp3" type="audio/mpeg">
+</audio>
+
+<div class="lyrics">
+<p class="line" data-time="32">Давай мы убежим</p>
+<p class="line" data-time="36">Вдвоём на край земли</p>
+<p class="line" data-time="39">Никто и никогда</p>
+<p class="line" data-time="42">Нас не найдет</p>
+
+<p class="line" data-time="46">Искал тебя в других</p>
+<p class="line" data-time="49">Но мне нужна лишь ты</p>
+<p class="line" data-time="53">Как солнце и луна</p>
+<p class="line" data-time="56">Ты мне нужна</p>
+
+<p class="line" data-time="58">Словно приливы океану</p>
+<p class="line" data-time="62">Словно небу облака</p>
+<p class="line" data-time="65">Словно грешным душам ангел</p>
+<p class="line" data-time="69">Ты нужна мне</p>
+<p class="line" data-time="71">Ты нужна</p>
+
+<p class="line" data-time="72">Как для безумца наказание</p>
+<p class="line" data-time="76">Как цветку нужна вода</p>
+<p class="line" data-time="80">Словно смелость для признаний</p>
+<p class="line" data-time="83">Ты нужна мне</p>
+<p class="line" data-time="85">Ты нужна</p>
+
+<p class="line" data-time="88">Возьми меня, возьми</p>
+<p class="line" data-time="91">К себе на один миг</p>
+<p class="line" data-time="95">И я продлю его</p>
+<p class="line" data-time="98">Хоть навсегда</p>
+
+<p class="line" data-time="102">Плевать на остальных</p>
+<p class="line" data-time="105">Я здесь</p>
+<p class="line" data-time="107">Пока здесь ты</p>
+<p class="line" data-time="109">Три слова на губах</p>
+<p class="line" data-time="112">«Ты мне нужна»</p>
+
+<p class="line" data-time="115">Словно приливы океану</p>
+<p class="line" data-time="118">Словно небу облака</p>
+<p class="line" data-time="121">Словно грешным душам ангел</p>
+<p class="line" data-time="125">Ты нужна мне</p>
+<p class="line" data-time="127">Ты нужна</p>
+
+<p class="line" data-time="129">Как для безумца наказание</p>
+<p class="line" data-time="132">Как цветку нужна вода</p>
+<p class="line" data-time="135">Словно смелость для признаний</p>
+<p class="line" data-time="139">Ты нужна мне</p>
+<p class="line" data-time="141">Ты нужна</p>
+
+<p class="line" data-time="144">Ты нужна для меня как день</p>
+<p class="line" data-time="147">Ты нужна для меня как ночь</p>
+<p class="line" data-time="150">Ты нужна для меня как свет</p>
+<p class="line" data-time="153">Ты нужна как жизнь</p>
+<p class="line" data-time="155">Ты нужна как воздух</p>
+
+<p class="line" data-time="158">Ты нужна для меня как день</p>
+<p class="line" data-time="161">Ты нужна для меня как ночь</p>
+<p class="line" data-time="165">Ты нужна для меня как свет</p>
+<p class="line" data-time="168">Ты нужна как жизнь</p>
+<p class="line" data-time="169">Ты нужна как воздух</p>
+
+<p class="line" data-time="171">Словно приливы океану</p>
+<p class="line" data-time="174">Словно небу облака</p>
+<p class="line" data-time="178">Словно грешным душам ангел</p>
+<p class="line" data-time="181">Ты нужна мне</p>
+<p class="line" data-time="183">Ты нужна</p>
+
+<p class="line" data-time="185">Как для безумца наказание</p>
+<p class="line" data-time="188">Как цветку нужна вода</p>
+<p class="line" data-time="191">Словно смелость для признаний</p>
+<p class="line" data-time="194">Ты нужна мне</p>
+</div>
+
+<div class="footer" id="footerText">
+В комнате полной искусства, Я бы по прежнему смотрела на тебя
+</div>
+
+<div class="final-text" id="finalText"></div>
+
+<script>
+const audio=document.getElementById("audio");
+const btn=document.getElementById("btn");
+const lines=document.querySelectorAll(".line");
+const bg=document.getElementById("bg");
+const fade=document.getElementById("fade");
+const footer=document.getElementById("footerText");
+const finalText=document.getElementById("finalText");
+
+let playing=false;
+
+btn.addEventListener("click",()=>{
+if(!playing){
+audio.play();
+btn.textContent="⏸ Pause";
+setTimeout(()=>bg.classList.add("night"),1000);
+footer.style.opacity="0.95";
+playing=true;
+}else{
+audio.pause();
+btn.textContent="▶ Play";
+playing=false;
+}
+});
+
+audio.addEventListener("timeupdate",()=>{
+let t=audio.currentTime;
+
+/* караоке */
+lines.forEach(line=>{
+let time=parseFloat(line.dataset.time);
+if(t>=time && t<time+4){
+line.classList.add("active");
+line.scrollIntoView({behavior:"smooth",block:"center"});
+}else{
+line.classList.remove("active");
+}
+});
+
+/* рассвет */
+if(t>55){
+bg.classList.remove("night");
+bg.classList.add("dawn");
+}
+
+/* финал */
+if(audio.duration - t < 6){
+fade.style.opacity="1";
+setTimeout(typeFinal,2000);
+}
+});
+
+/* печать финальной фразы */
+function typeFinal(){
+if(finalText.textContent!=="")return;
+finalText.style.opacity="1";
+let text="Ты нужна мне";
+let i=0;
+let interval=setInterval(()=>{
+finalText.textContent+=text[i];
+i++;
+if(i>=text.length)clearInterval(interval);
+},150);
+}
+
+/* сердца */
+function createHeart(){
+if(!playing)return;
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*15+12)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,700);
+
+/* кометы */
+function createMeteor(){
+if(!playing)return;
+const meteor=document.createElement("div");
+meteor.classList.add("meteor");
+meteor.style.top=Math.random()*50+"vh";
+meteor.style.left=Math.random()*100+"vw";
+document.body.appendChild(meteor);
+setTimeout(()=>meteor.remove(),3000);
+}
+setInterval(createMeteor,6000);
+</script>
+
+</body>
+</html>
